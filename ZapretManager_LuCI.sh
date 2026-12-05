@@ -1,6 +1,6 @@
 #!/bin/sh
 read -r _ _ ZM_NEW_VER <<'ZM_VERSION_EOF'
-# Version: 4.71.7
+# Version: 4.71.8
 # Forkop-Manager-Contract: five-section-v1
 ZM_VERSION_EOF
 set -e
@@ -69,7 +69,8 @@ rm -rf \
 
 _zmi_ok "Готово"
 _zmi_say "Записываем файлы панели"
-mkdir -p /opt/zapret-manager-luci
+# LuCI can invoke the installer with umask 077. Keep a newly created /opt traversable.
+(umask 022; mkdir -p /opt/zapret-manager-luci)
 chmod 0755 /opt/zapret-manager-luci
 _zm_old_ver="$(sed -n 's/^ZM_VERSION="\([0-9][0-9.]*\)"$/\1/p' /opt/zapret-manager-luci/backend.sh 2>/dev/null | head -n 1)"
 _zm_previous_managed=0
